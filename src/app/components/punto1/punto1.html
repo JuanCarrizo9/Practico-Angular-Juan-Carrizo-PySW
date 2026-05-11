@@ -1,0 +1,59 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      
+      <div class="card shadow-lg border-0 text-center">
+        
+        <!-- Header del Evento -->
+        <div class="card-header text-bg-primary p-3">
+          <!-- TODO: Colocar aquí el nombre del evento actual -->
+          <h3 class="mb-0">{{ eventos[indiceActual].nombre}}</h3>
+        </div>
+
+        <!-- Imagen del Evento -->
+        <!-- TODO: Vincular el atributo src con la imagen del array -->
+        <img [src]="eventos[indiceActual].imagen" 
+             class="card-img-top" 
+             alt="Imagen descriptiva"
+             style="height: 300px; object-fit: cover;">
+
+        <!-- Descripción -->
+        <div class="card-body bg-light">
+          <!-- TODO: Colocar aquí la descripción del evento -->
+          <p class="card-text fs-5 text-muted">
+            {{eventos[indiceActual].descripcion}}
+          </p>
+        </div>
+
+        <!-- Controles -->
+        <div class="card-footer d-flex justify-content-between align-items-center bg-white p-3">
+          
+          <!-- TODO: Agregar disparador para retroceder -->
+          <button (click)="anterior()" class="btn btn-outline-primary px-4">
+             Anterior
+          </button>
+
+          <!-- TODO: Mostrar posición actual y total -->
+          <span class="badge bg-secondary p-2">
+            {{indiceActual + 1}} de {{eventos.length}}
+          </span>
+
+          <!-- TODO: Agregar disparador para adelantar -->
+          <button (click)="siguiente()" class="btn btn-primary px-4">
+            Siguiente 
+          </button>
+          
+        </div>
+      </div>
+
+      <!-- Indicadores Inferiores -->
+      <div class="d-flex justify-content-center mt-3">
+        <!-- TODO: Usar una directiva estructural para repetir estos círculos según el array -->
+        <span class="mx-1 rounded-circle" 
+              style="width: 12px; height: 12px; background-color: #dee2e6; display: inline-block;">
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>

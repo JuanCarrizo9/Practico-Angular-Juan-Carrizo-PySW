@@ -1,0 +1,106 @@
+<div class="container mt-4" style="max-width: 900px;">
+    
+    <div class="text-center mb-4">
+        <h2 class="text-primary fw-bold">Inscripción a Cursos</h2>
+        <p class="text-muted">Proceso de registro mediante Servicio de Angular</p>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Nueva Inscripción</h5>
+        </div>
+        <div class="card-body bg-light">
+            <div class="row g-3">
+                
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">DNI</label>
+                    <input type="text" class="form-control" [(ngModel)]="nuevaInscripcion.dni" placeholder="Ej: 12345678">
+                </div>
+
+                <div class="col-md-8">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" class="form-control" [(ngModel)]="nuevaInscripcion.email" placeholder="nombre@correo.com">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Curso</label>
+                    <input type="text" class="form-control" [(ngModel)]="nuevaInscripcion.curso" placeholder="Ej: Programación Web">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Fecha de Inscripción</label>
+                    <input type="date" class="form-control" [(ngModel)]="nuevaInscripcion.fechaInscripcion">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Precio del Curso ($)</label>
+                    <input type="number" class="form-control" 
+                           [(ngModel)]="nuevaInscripcion.precio" 
+                           (ngModelChange)="calcularDescuento()" 
+                           placeholder="0.00">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Categoría de Alumno</label>
+                    <select class="form-select" [(ngModel)]="nuevaInscripcion.categoriaAlumno" (change)="calcularDescuento()">
+                        <option value="" disabled selected>Seleccione una opción...</option>
+                        <option value="1">Estudiante (35% OFF)</option>
+                        <option value="2">Egresado (50% OFF)</option>
+                        <option value="3">Particular (Sin descuento)</option>
+                    </select>
+                </div>
+
+                <div class="col-12 mt-4" *ngIf="precioCalculado !== null">
+                    <div class="alert alert-info d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5 text-dark">PRECIO FINAL A PAGAR:</span>
+                        <span class="badge bg-dark fs-5 p-2">{{ precioCalculado | currency:'ARS':'symbol-narrow' }}</span>
+                    </div>
+                </div>
+
+                <div class="col-12 text-end mt-3">
+                    <button class="btn btn-success btn-lg px-5 shadow-sm" (click)="registrarInscripcion()">
+                        <i class="bi bi-save me-2"></i>REGISTRAR
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h4 class="mb-3 text-secondary">Inscripciones Realizadas</h4>
+        <div class="table-responsive shadow-sm rounded border">
+            <table class="table table-hover align-middle mb-0 bg-white">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th>DNI</th>
+                        <th>Curso</th>
+                        <th>Email</th>
+                        <th>Fecha</th>
+                        <th>Categoría</th>
+                        <th class="text-end">Total Pagado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of listaInscripciones">
+                        <td>{{ item.dni }}</td>
+                        <td>{{ item.curso }}</td>
+                        <td><small class="text-muted">{{ item.email }}</small></td>
+                        <td>{{ item.fechaInscripcion | date:'dd/MM/yyyy' }}</td>
+                        <td>
+                            <span class="badge rounded-pill" 
+                                [ngClass]="{'bg-primary': item.categoriaAlumno == 1, 'bg-info': item.categoriaAlumno == 2, 'bg-secondary': item.categoriaAlumno == 3}">
+                                {{ item.categoriaAlumno == 1 ? 'Estudiante' : (item.categoriaAlumno == 2 ? 'Egresado' : 'Particular') }}
+                            </span>
+                        </td>
+                        <td class="text-end fw-bold">{{ item.precioTotal | currency:'ARS':'symbol-narrow' }}</td>
+                    </tr>
+                    <tr *ngIf="listaInscripciones.length === 0">
+                        <td colspan="6" class="text-center py-4 text-muted italic">No hay inscripciones registradas aún.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

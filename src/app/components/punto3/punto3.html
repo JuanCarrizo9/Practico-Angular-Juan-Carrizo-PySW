@@ -1,0 +1,91 @@
+<div class="container mt-4 text-center" style="max-width: 700px">
+    <h2 class="mb-4">Juego de Memoria - Futbol Argentino</h2>
+
+    <div class="row mb-3">
+        <div class="col-12">
+
+            <button *ngIf="!juegoIniciado" class="btn btn-success btn-lg px-5" (click)="iniciarJuego()">
+                INICIAR JUEGO
+            </button>
+
+            <button *ngIf="juegoIniciado" class="btn btn-warning btn-lg px-5" (click)="iniciarJuego()">
+                REINICIAR JUEGO
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="juegoIniciado" class="row mb-4 align-items-center justify-content-center border rounded p-3 bg-light shadow-sm">
+
+        <div class="col-md-4 mb-2 mb-md-0">
+            <h5 class="mb-0 text-primary">Pares: <strong>{{ paresEncontrados }} / 6</strong></h5>
+        </div>
+
+        <div class="col-md-4 mb-2 mb-md-0">
+            <button class="btn btn-warning fw-bold w-100"
+                (click)=habilitarIntento()
+                [disabled]="intentarHabilitado || cartasSeleccionadas.length > 0"
+            >
+                INTENTAR
+            </button>
+        </div>
+
+        <div class="col-md-4">
+            <h5 class="mb-0" [ngClass]="{'text-danger' : intentosRestantes }">
+                Intentos: <strong>{{ intentosRestantes }}</strong>
+            </h5>
+        </div>
+
+        <div *ngIf="juegoIniciado" class="row justify-content-center mt-3">
+            <div class="col-4 col-md-3 mb-4" *ngFor="let carta of cartas">
+                <div class="card carta-memoria shadow"
+                [ngClass]="{'bloqueada' : !intentarHabilitado || carta.volteada || carta.encontrada}"
+                (click)="seleccionarCarta(carta)">
+
+                    <div class="card-body p-2 d-flex justify-content-center align-items-center h-100">
+
+                        <img *ngIf="carta.volteada || carta.encontrada" 
+                            [src]="carta.valor" 
+                            class="img-fluid imagen-carta" 
+                            alt="Escudo">
+
+                        <img *ngIf="!carta.volteada && !carta.encontrada" 
+                            src="assets/LPF.webp" 
+                            class="img-fluid imagen-carta opacity-50"
+                            alt="Carta Tapada">
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade show" tabindex="-1" *ngIf="mostrarModal" [ngStyle]="{'display': 'block'}" style="background-color: rgba(0,0,0,0.7);">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content text-center shadow-lg border-0">
+                    
+                    <div class="modal-header border-0" [ngClass]="esVictoria ? 'bg-success text-white' : 'bg-danger text-white'">
+                        <h4 class="modal-title w-100 fw-bold">{{ tituloModal }}</h4>
+                    </div>
+                    
+                    <div class="modal-body py-5">
+                        <p class="display-1 mb-3">{{ esVictoria ? '🏆' : '💔' }}</p>
+                        <h5 class="text-secondary">{{ mensajeModal }}</h5>
+                    </div>
+                    
+                    <div class="modal-footer justify-content-center border-0 bg-light">
+                        <button type="button" class="btn btn-outline-secondary px-4" (click)="cerrarModal()">
+                            Cerrar
+                        </button>
+                        <button type="button" class="btn btn-primary px-4 fw-bold" (click)="cerrarModal(); iniciarJuego()">
+                            Jugar de nuevo
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+</div>
+

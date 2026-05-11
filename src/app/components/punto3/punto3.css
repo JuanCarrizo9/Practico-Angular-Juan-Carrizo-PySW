@@ -1,0 +1,20 @@
+.carta-memoria {
+  height: 140px; 
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent;
+}
+.carta-memoria:hover:not(.bloqueada) {
+  transform: translateY(-5px);
+  border-color: #ffc107;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+.carta-memoria.bloqueada {
+  cursor: not-allowed;
+  background-color: #f8f9fa;
+}
+.imagen-carta {
+  max-height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+}
